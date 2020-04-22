@@ -19,30 +19,23 @@
 package org.wso2.carbon.identity.data.publisher.authentication.analytics.login;
 
 import org.apache.commons.lang.StringUtils;
-import org.wso2.carbon.CarbonConstants;
-import org.wso2.carbon.base.MultitenantConstants;
 import org.wso2.carbon.identity.application.authentication.framework.AuthenticatorStatus;
-import org.wso2.carbon.identity.application.authentication.framework.config.model.SequenceConfig;
 import org.wso2.carbon.identity.application.authentication.framework.config.model.StepConfig;
 import org.wso2.carbon.identity.application.authentication.framework.context.AuthenticationContext;
 import org.wso2.carbon.identity.application.authentication.framework.model.AuthenticatedIdPData;
 import org.wso2.carbon.identity.application.authentication.framework.model.AuthenticatedUser;
 import org.wso2.carbon.identity.application.authentication.framework.util.FrameworkConstants;
 import org.wso2.carbon.identity.application.common.model.User;
-import org.wso2.carbon.identity.core.util.IdentityTenantUtil;
 import org.wso2.carbon.identity.core.util.IdentityUtil;
 import org.wso2.carbon.identity.data.publisher.application.authentication.AuthPublisherConstants;
 import org.wso2.carbon.identity.data.publisher.application.authentication.AuthnDataPublisherUtils;
 import org.wso2.carbon.identity.data.publisher.authentication.analytics.login.model.AuthenticationData;
 import org.wso2.carbon.identity.event.IdentityEventConstants;
 import org.wso2.carbon.identity.event.event.Event;
-import org.wso2.carbon.user.core.UserCoreConstants;
-import org.wso2.carbon.user.core.util.UserCoreUtil;
 
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+
 import javax.servlet.http.HttpServletRequest;
 
 /**
@@ -82,7 +75,7 @@ public class AnalyticsLoginDataPublisherUtils {
         authenticationData.setEventId(UUID.randomUUID().toString());
         authenticationData.setEventType(AnalyticsLoginDataPublishConstants.STEP_EVENT);
         authenticationData.setAuthnSuccess(false);
-        authenticationData.setRemoteIp(IdentityUtil.getClientIpAddress(request));
+        authenticationData.setRemoteIp(getRemoteIP(request));
         authenticationData.setServiceProvider(context.getServiceProviderName());
         authenticationData.setInboundProtocol(context.getRequestType());
         authenticationData.setRememberMe(context.isRememberMe());
@@ -185,8 +178,12 @@ public class AnalyticsLoginDataPublisherUtils {
         authenticationData.setEventType(AnalyticsLoginDataPublishConstants.OVERALL_EVENT);
         authenticationData.setContextId(context.getContextIdentifier());
         authenticationData.setEventId(UUID.randomUUID().toString());
-        authenticationData.setAuthnSuccess(true);
-        authenticationData.setRemoteIp(IdentityUtil.getClientIpAddress(request));
+        if (AuthenticatorStatus.PASS.equals(status)) {
+            authenticationData.setAuthnSuccess(true);
+        } else if (AuthenticatorStatus.FAIL.equals(status)) {
+            authenticationData.setAuthnSuccess(false);
+        }
+        authenticationData.setRemoteIp(getRemoteIP(request));
         authenticationData.setServiceProvider(context.getServiceProviderName());
         authenticationData.setInboundProtocol(context.getRequestType());
         authenticationData.setRememberMe(context.isRememberMe());
@@ -323,5 +320,14 @@ public class AnalyticsLoginDataPublisherUtils {
             }
         }
         return stepNo;
+    }
+
+    private static String getRemoteIP(HttpServletRequest request) {
+
+        if (request != null) {
+            return IdentityUtil.getClientIpAddress(request);
+        } else {
+            return AuthPublisherConstants.NOT_AVAILABLE;
+        }
     }
 }
