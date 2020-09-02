@@ -102,8 +102,9 @@ public class AuthenticationAuditLoggingHandler extends AbstractEventHandler {
                 + "\",\"" + "RequestType" + "\" : \"" + authenticationData.getInboundProtocol()
                 + "\",\"" + "RelyingParty" + "\" : \"" + authenticationData.getRelyingParty()
                 + "\",\"" + "AuthenticatedIdP" + "\" : \"" + authenticationData.getAuthenticatedIdps()
+                + "\",\"" + "UserStoreDomain" + "\" : \"" + authenticationData.getUserStoreDomain()
                 + "\"";
-        addContextualInfo(auditData);
+        auditData = addContextualInfo(auditData);
 
         AUDIT_LOG.info(String.format(
                 FrameworkConstants.AUDIT_MESSAGE,
@@ -120,8 +121,9 @@ public class AuthenticationAuditLoggingHandler extends AbstractEventHandler {
                 + "\",\"" + "RequestType" + "\" : \"" + authenticationData.getInboundProtocol()
                 + "\",\"" + "RelyingParty" + "\" : \"" + authenticationData.getRelyingParty()
                 + "\",\"" + "StepNo" + "\" : \"" + authenticationData.getStepNo()
+                + "\",\"" + "UserStoreDomain" + "\" : \"" + authenticationData.getUserStoreDomain()
                 + "\"";
-        addContextualInfo(auditData);
+        auditData = addContextualInfo(auditData);
 
         AUDIT_LOG.info(String.format(
                 FrameworkConstants.AUDIT_MESSAGE,
@@ -141,8 +143,9 @@ public class AuthenticationAuditLoggingHandler extends AbstractEventHandler {
                 + "\",\"" + "RequestType" + "\" : \"" + authenticationData.getInboundProtocol()
                 + "\",\"" + "RelyingParty" + "\" : \"" + authenticationData.getRelyingParty()
                 + "\",\"" + "AuthenticatedIdPs" + "\" : \"" + authenticationData.getAuthenticatedIdps()
+                + "\",\"" + "UserStoreDomain" + "\" : \"" + authenticationData.getUserStoreDomain()
                 + "\"";
-        addContextualInfo(auditData);
+        auditData = addContextualInfo(auditData);
 
         AUDIT_LOG.info(String.format(
                 FrameworkConstants.AUDIT_MESSAGE,
@@ -158,8 +161,9 @@ public class AuthenticationAuditLoggingHandler extends AbstractEventHandler {
                 + "\",\"" + "RequestType" + "\" : \"" + authenticationData.getInboundProtocol()
                 + "\",\"" + "RelyingParty" + "\" : \"" + authenticationData.getRelyingParty()
                 + "\",\"" + "StepNo" + "\" : \"" + authenticationData.getStepNo()
+                + "\",\"" + "UserStoreDomain" + "\" : \"" + authenticationData.getUserStoreDomain()
                 + "\"";
-        addContextualInfo(auditData);
+        auditData = addContextualInfo(auditData);
 
         AUDIT_LOG.info(String.format(
                 FrameworkConstants.AUDIT_MESSAGE,
@@ -238,10 +242,11 @@ public class AuthenticationAuditLoggingHandler extends AbstractEventHandler {
         return false;
     }
 
-    private void addContextualInfo(String data) {
+    private String addContextualInfo(String data) {
 
-        data += "\",\"" + USER_AGENT_KEY + "\" : \"" + MDC.get(USER_AGENT_QUERY_KEY)
+        data += ",\"" + USER_AGENT_KEY + "\" : \"" + MDC.get(USER_AGENT_QUERY_KEY)
                 + "\",\"" + REMOTE_ADDRESS_KEY + "\" : \"" + MDC.get(REMOTE_ADDRESS_QUERY_KEY)
                 + "\"";
+        return data;
     }
 }

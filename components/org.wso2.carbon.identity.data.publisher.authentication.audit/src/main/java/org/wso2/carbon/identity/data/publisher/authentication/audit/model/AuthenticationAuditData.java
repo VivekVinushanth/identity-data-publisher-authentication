@@ -31,6 +31,7 @@ public class AuthenticationAuditData {
     private String relyingParty;
     private String authenticatedIdps;
     private int stepNo;
+    private String userStoreDomain;
 
     public String getContextIdentifier() {
 
@@ -110,5 +111,15 @@ public class AuthenticationAuditData {
     public void setStepNo(int stepNo) {
 
         this.stepNo = stepNo;
+    }
+
+    public void setUserStoreDomain(String userStoreDomain) {
+
+        this.userStoreDomain = userStoreDomain;
+    }
+
+    public String getUserStoreDomain() {
+
+        return userStoreDomain;
     }
 }
