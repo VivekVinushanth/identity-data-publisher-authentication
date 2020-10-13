@@ -247,6 +247,7 @@ public class AuthenticationAuditLoggingHandler extends AbstractEventHandler {
         data += ",\"" + USER_AGENT_KEY + "\" : \"" + MDC.get(USER_AGENT_QUERY_KEY)
                 + "\",\"" + REMOTE_ADDRESS_KEY + "\" : \"" + MDC.get(REMOTE_ADDRESS_QUERY_KEY)
                 + "\"";
+
         return data;
     }
 }
