@@ -50,6 +50,7 @@ public class AuthenticationData<T1 extends Object, T2 extends Object> {
     private String identityProvider;
     private String authenticator;
     private boolean success;
+    private String usernameUserInput;
 
     public String getEventId() {
 
@@ -281,4 +282,13 @@ public class AuthenticationData<T1 extends Object, T2 extends Object> {
         return parameters.get(key);
     }
 
+    public String getUsernameUserInput() {
+
+        return usernameUserInput;
+    }
+
+    public void setUsernameUserInput(String usernameUserInput) {
+
+        this.usernameUserInput = usernameUserInput;
+    }
 }
