@@ -34,6 +34,9 @@ public class AnalyticsLoginDataPublishConstants {
 
     public static final String ANALYTICS_LOGIN_DATA_PUBLISHER_ENABLED = "analyticsLoginDataPublisher.enable";
 
+    public static final String IS_INVALID_USERNAME = "isInvalidUsername";
+
+    public static final String USERNAME_USER_INPUT = "usernameUserInput";
     private AnalyticsLoginDataPublishConstants() {
 
     }

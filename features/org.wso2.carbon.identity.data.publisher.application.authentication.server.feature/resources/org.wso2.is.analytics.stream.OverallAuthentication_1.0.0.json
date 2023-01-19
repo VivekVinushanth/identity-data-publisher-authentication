@@ -101,6 +101,10 @@
     {
       "name": "_timestamp",
       "type": "LONG"
+    },
+    {
+      "name": "usernameUserInput",
+      "type": "STRING"
     }
   ]
 }
