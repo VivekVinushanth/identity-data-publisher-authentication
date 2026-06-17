@@ -140,7 +140,7 @@ public class AuthenticationAuditLoggerUtils {
                 localIDPData = previousAuthenticatedIDPs.get(FrameworkConstants.LOCAL_IDP_NAME);
             }
 
-            if (localIDPData != null) {
+            if (localIDPData != null && localIDPData.getUser() != null) {
                 tenantDomain = localIDPData.getUser().getTenantDomain();
             }
         }
